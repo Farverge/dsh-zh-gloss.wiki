@@ -15,7 +15,7 @@
 | [06 · 安全与风险](#06--安全与风险) | 代码触面 · 攻击面分析 · 信任边界 |
 | [07 · 体检命令](#07--体检命令) | Doctor：/status 判读 · 快速故障对照 |
 | [08 · 常见问题](#08--常见问题) | FAQ |
-| [09 · 版本历史](#09--版本历史) | Changelog v0.1.0 → v0.4.10 |
+| [09 · 版本历史](#09--版本历史) | Changelog v0.1.0 → v0.4.11 |
 
 ---
 
@@ -28,7 +28,7 @@
 
 | 依赖 | 要求 | 检查命令 |
 |---|---|---|
-| dsh | `@deepseek-ai/dsh@0.1.6-alpha.1`（npx 形态） | `ls ~/.npm/_npx/*/node_modules/@deepseek-ai/dsh/package.json` |
+| dsh | `@deepseek-ai/dsh@0.1.7-rc.1`（npx 形态） | `ls ~/.npm/_npx/*/node_modules/@deepseek-ai/dsh/package.json` |
 | Node.js | ≥ 20（dsh 自身要求） | `node -v` |
 | DSH home | `~/.dsh` 已初始化（启动过一次 dsh） | `ls ~/.dsh/profiles` |
 
@@ -485,8 +485,8 @@ curl -s localhost:3080/api/l10n-zh/status | python3 -m json.tool
   "ok": true,                    // 插件已加载且路由就绪
   "plugin": "dsh-l10n-zh",
   "dictsDir": "…/dsh-l10n-zh/dicts",
-  "officialDshVersion": "0.1.6-alpha.1", // 探测到的官方版本（null=探测不到）
-  "pluginBaseline": "0.1.6-alpha.1",   // 插件验证基线
+  "officialDshVersion": "0.1.7-rc.1", // 探测到的官方版本（null=探测不到）
+  "pluginBaseline": "0.1.7-rc.1",   // 插件验证基线
   "drift": false,                // true=官方已偏离基线，建议重跑扫描器；null=无法探测
   "files": [                     // 词典文件清单；解析失败的会带 error 字段
     { "file": "10-backend-copy.json", "mtimeMs": … },
@@ -585,6 +585,15 @@ A：不会。CODE/PRE/SVG/TEXTAREA/contentEditable 一律跳过；用户消息�
 ---
 
 ## 09-版本历史
+
+## v0.4.11（2026-09-23）
+
+0.1.7-alpha.2 → rc.1 全树审计与落地：
+
+- **词典面差异仅 1 条**：plugin-manager 的 statusBeta 官方已译（实验性），无需动作；其余占位类条目与 alpha.2 完全一致；
+- **注册表 180 id 零缺口**、cordis 三技能描述逐字未变（3 条字面量全部命中）、存活性零死条（官方键全集 1472→1506，新增键全部官方自带 zh）；
+- **修正 v0.4.10 的命名空间错误**：ui-settings-subagent 的词典实际注册于 `settings.subagent`（register(NS,{zh,en}) 的 NS 常量），此前误写 subagent-model-selection-settings 导致 subagentTitle 覆盖从未生效——教训：**多 NS 包要追到 register 调用点的常量取值，不能只看包内的 NS 常量清单**；
+- `VERIFIED_BASELINE` → `0.1.7-rc.1`；自测 141 项、浏览器推演 47 项全绿。
 
 ## v0.4.10（2026-09-23）
 
